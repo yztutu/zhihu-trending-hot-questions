@@ -1,4 +1,5 @@
 export type Item = {
+  card_id?: string;
   target: {
     title: string;
     id: number;
