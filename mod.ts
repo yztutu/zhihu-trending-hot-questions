@@ -7,8 +7,16 @@ import { exists } from "std/fs/mod.ts";
 import type { HotList, Question } from "./types.ts";
 import { createArchive, createReadme, mergeQuestions } from "./utils.ts";
 
+// www.zhihu.com 的 v3 接口已改为必须登录（匿名 401），
+// 改用知乎 App 端同源接口 api.zhihu.com，同一份热门问题榜单，可匿名访问。
 const response = await fetch(
-  "https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total?limit=100",
+  "https://api.zhihu.com/topstory/hot-lists/total?limit=100",
+  {
+    headers: {
+      "User-Agent":
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+    },
+  },
 );
 
 if (!response.ok) {
