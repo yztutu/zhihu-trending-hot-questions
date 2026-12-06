@@ -28,7 +28,11 @@ const result: HotList = await response.json();
 
 const questions: Question[] = result.data.map((x) => ({
   title: x.target.title,
-  url: `https://www.zhihu.com/question/${x.target.id}`,
+  // target.id 是雪花 ID，超出 JS 安全整数范围、经 JSON 解析会被舍入；
+  // card_id 里带的是精确的字符串 ID，用它拼链接。
+  url: `https://www.zhihu.com/question/${
+    x.card_id?.replace("Q_", "") ?? x.target.id
+  }`,
 }));
 
 const yyyyMMdd = format(new Date(), "yyyy-MM-dd");
